@@ -91,6 +91,8 @@ extern demo160_arkanoid_len
 extern demo160_mandelbrot_src
 extern demo160_mandelbrot_len
 extern run160_program
+extern demo160_flappy_src
+extern demo160_flappy_len
 extern eval160_command
 extern zapp_ai_init
 extern zapp_ai_handle_line
@@ -250,6 +252,12 @@ kernel_main:
     call    str_eq
     test    eax, eax
     jnz     .do_lsio
+
+    lea     rdi, [rel line_buf]
+    lea     rsi, [rel cmd_str_r160_flap]
+    call    str_startswith
+    test    eax, eax
+    jnz     .do_r160_flap
 
     lea     rdi, [rel line_buf]
     lea     rsi, [rel cmd_str_halt]
@@ -552,6 +560,16 @@ kernel_main:
     lea     rdi, [rel demo160_arkanoid_src]
     mov     rsi, demo160_arkanoid_len
     lea     rcx, [rel name_arkanoid]
+    call    run160_program
+    jmp     .shell_loop
+
+.do_r160_flap:
+    lea     rdi, [rel line_buf + 13]
+    call    parse_opt_u64
+    mov     rdx, rax
+    lea     rdi, [rel demo160_flappy_src]
+    mov     rsi, demo160_flappy_len
+    lea     rcx, [rel name_flappy]
     call    run160_program
     jmp     .shell_loop
 
@@ -1316,6 +1334,7 @@ msg_help:
     db "  mach user       - Ring-3 int 0x81 port-trap test (11 checks)", 10
     db "  iokit           - IOKit-style matching/driver-port self-test (14 checks)", 10
     db "  lsio            - scan PCI bus 0, match built-in drivers, dump registry", 10
+    db "  run160 flappy   - Flappy Bird (W/Up/Space/click = flap), runs without the LLM", 10
     db "  clear | halt    - clear console / ACPI shutdown", 10, 0
 
 msg_asm_enter:      db "[uasm] Enter micro-asm lines, finish with 'END':", 10, 0
@@ -1390,6 +1409,8 @@ cmd_str_r160_sand:  db "run160 sand", 0
 cmd_str_r160_snake: db "run160 snake", 0
 cmd_str_r160_ark:   db "run160 arkanoid", 0
 cmd_str_r160_mand:  db "run160 mandelbrot", 0
+cmd_str_r160_flap:  db "run160 flappy", 0
+name_flappy:        db "flappy-bird", 0
 kw_END_up:          db "END", 0
 kw_END_lo:          db "end", 0
 

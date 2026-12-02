@@ -267,6 +267,8 @@ global demo160_arkanoid_src
 global demo160_arkanoid_len
 global demo160_mandelbrot_src
 global demo160_mandelbrot_len
+global demo160_flappy_src
+global demo160_flappy_len
 global demo160_canary_broken_src
 
 demo160_sand_src:
@@ -284,6 +286,10 @@ demo160_arkanoid_len equ $ - demo160_arkanoid_src
 demo160_mandelbrot_src:
     incbin "apps160/mandelbrot.uasm"
 demo160_mandelbrot_len equ $ - demo160_mandelbrot_src
+
+demo160_flappy_src:
+    incbin "apps160/flappy_bird.uasm"
+demo160_flappy_len equ $ - demo160_flappy_src
 
 demo160_canary_broken_src:
     ; Replace the Arena initializer with a guard-page address.

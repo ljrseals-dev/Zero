@@ -69,6 +69,7 @@ args: -machine type=pc+pve0,nvdimm=on -m 3G,slots=2,maxmem=8G -object memory-bac
 
 - **Zero-shot generated games:** type `flappy bird`, `tetris`, `arkanoid`, `pong`, `dino`, or `falling sand` and press Enter. The model streams raw x86-64 assembly into the Ring-0 micro-assembler (`src/uasm.asm`) and executes it inside a hardware-isolated Ring-3 `W^X/NX` sandbox (`src/sandbox.asm`).
 - **Instant Ring-0 `#PF`/`#UD`/`#DE` self-healing demos:** press `1` through `5` + Enter (Ocean Waves, 27-color Emerald Mandelbrot, Cyan Matrix Rain, 28-color Blue Mandelbrot, Canary Crossing).
+- **Flappy Bird without the LLM (no weights, no NVDIMM needed):** type `run160 flappy` and press Enter. This runs the shipped, pre-written `apps160/flappy_bird.uasm` (1,074 B, assembled live by `uasm`) in the Ring-3 sandbox. Flap with `W` / `Up` / `Space` / mouse click. The screenshot above is what the LLM generated; `run160 flappy` is the same game running from the bundled source. Rendered frames from an emulator run of this exact binary: `assets/flappy_native_frames.png`.
 - Press **`ESC`** at any time to kill the sandbox and return to `zero-app>`.
 
 ---
