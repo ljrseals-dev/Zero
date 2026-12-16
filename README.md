@@ -111,3 +111,32 @@ Pure SFT collapsed on held-out prompts (`0/32` compiled) due to unrolled memory-
 - `src/kernel.asm`, `src/drivers.asm`, `src/frame160.asm`, `src/demos.asm` - Shell, PS/2 keyboard/mouse, VGA/framebuffer, 160x120 4x scaler
 - `scripts/` - GRUB2 ISO builder (`mkiso.sh`), NVDIMM weight packer (`pack_zapp_model.py`), QEMU verification suite (`verify_qemu.py`, `verify_stage3.py`, `qemu_validator.py`)
 - `train/` - SFT & QEMU-oracle GRPO training scripts and YAML configs
+
+
+## Zero Compiler (ZCC)
+
+ZCC is an offline host-side compiler front-end for the existing UASM runtime
+micro-assembler. It compiles readable `.zero` source into UASM text; it does
+not replace `src/uasm.asm`, emit native ELF files, or execute generated code.
+
+Supported source directives:
+
+- `@const NAME = integer-expression` — bounded integer constant expressions.
+- `@include "relative/path.zero"` — project-root-confined includes with cycle detection.
+- `@macro NAME(param, ...)` / `@end` — reusable instruction templates.
+- `@NAME(arg, ...)` — macro invocation; use `$param` placeholders in macro bodies.
+
+The compiler preserves ordinary UASM instruction lines and emits source-map
+comments that the runtime assembler ignores. Integer expressions are parsed
+through a strict AST allowlist; Python evaluation, shell execution, network
+access, and arbitrary code execution are not part of ZCC.
+
+Build and test the compiler independently:
+
+```sh
+make compiler-test
+make compiler-example
+```
+
+The example output is written to `build/compiler_smoke.uasm`. Feed that output
+to the existing UASM runtime only in the intended Zero execution environment.

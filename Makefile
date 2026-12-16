@@ -79,3 +79,30 @@ clean:
 
 $(BUILD)/demos.o: apps/*.uasm apps160/*.uasm
 $(BUILD)/zapp_ai.o: $(SRC_DIR)/zapp_demos_broken.inc
+
+# Host-side Zero source compiler (independent of the bare-metal kernel build).
+ZCC := python3 tools/zerocc.py
+
+.PHONY: compiler compiler-test compiler-example
+compiler: compiler-test compiler-example
+
+compiler-test:
+	PYTHONPATH=tools python3 -m unittest discover -s tests -p 'test_zerocc.py' -v
+
+compiler-example: | $(BUILD)
+	$(ZCC) examples/compiler_smoke.zero -o $(BUILD)/compiler_smoke.uasm --root .
+
+# End-to-end ZCC -> NASM -> QEMU smoke gate. Missing emulator/tooling is a skip.
+.PHONY: e2e e2e-deps
+
+E2E_DEPS := nasm qemu-system-x86_64
+
+e2e-deps:
+	@for t in $(E2E_DEPS); do \
+	  command -v $t >/dev/null 2>&1 || echo "SKIP: missing $t"; \
+	done
+
+e2e: e2e-deps
+	@python3 tests/e2e/test_pipeline.py; status=$?; \
+	if [ $status -eq 2 ]; then echo "SKIP: E2E prerequisites unavailable"; exit 0; fi; \
+	exit $status

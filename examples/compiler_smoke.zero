@@ -1,0 +1,16 @@
+@const SCREEN_W = 160
+@const SCREEN_H = 120
+
+@macro CLEAR_FRAME(color)
+mov r8d, 0
+mov r9d, 0
+mov r10d, SCREEN_W
+mov r11d, SCREEN_H
+mov edx, $color
+call rect
+@end
+
+; Example source for the ZCC front-end. The Zero runtime supplies rect.
+@CLEAR_FRAME(0x000000)
+xor eax, eax
+jmp exit
