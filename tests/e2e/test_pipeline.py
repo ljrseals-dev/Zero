@@ -64,7 +64,7 @@ def main() -> int:
             # 1. Compile using the repository's actual ZCC entry point.
             run([
                 sys.executable, str(ZCC), str(source),
-                "-o", str(assembly), "--root", str(ROOT),
+                "-o", str(assembly), "--root", str(tmp),
             ])
 
             # 2. Assemble a BIOS-bootable 512-byte image.
