@@ -11,6 +11,6 @@ call rect
 @end
 
 ; Example source for the ZCC front-end. The Zero runtime supplies rect.
-CLEAR_FRAME(0x000000)
+@CLEAR_FRAME(0x000000)
 xor eax, eax
 jmp exit
