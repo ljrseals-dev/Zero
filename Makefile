@@ -79,3 +79,15 @@ clean:
 
 $(BUILD)/demos.o: apps/*.uasm apps160/*.uasm
 $(BUILD)/zapp_ai.o: $(SRC_DIR)/zapp_demos_broken.inc
+
+# Host-side Zero source compiler (independent of the bare-metal kernel build).
+ZCC := python3 tools/zerocc.py
+
+.PHONY: compiler compiler-test compiler-example
+compiler: compiler-test compiler-example
+
+compiler-test:
+	PYTHONPATH=tools python3 -m unittest discover -s tests -p 'test_zerocc.py' -v
+
+compiler-example:
+	$(ZCC) examples/compiler_smoke.zero -o $(BUILD)/compiler_smoke.uasm --root .
