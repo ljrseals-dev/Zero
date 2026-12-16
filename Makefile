@@ -89,5 +89,5 @@ compiler: compiler-test compiler-example
 compiler-test:
 	PYTHONPATH=tools python3 -m unittest discover -s tests -p 'test_zerocc.py' -v
 
-compiler-example:
+compiler-example: | $(BUILD)
 	$(ZCC) examples/compiler_smoke.zero -o $(BUILD)/compiler_smoke.uasm --root .
